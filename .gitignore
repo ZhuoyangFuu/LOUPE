@@ -1,0 +1,21 @@
+# data, caches and outputs (see README)
+data/
+cache/
+runs/
+results/
+onboard/bundle/
+onboard/data/
+onboard/results/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# editors and systems
+.vscode/
+.idea/
+.DS_Store
