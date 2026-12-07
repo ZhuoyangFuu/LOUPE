@@ -1,0 +1,15 @@
+# Window solve: per-window rotor effectiveness (delta) and bounded nuisances (thrust scale s, external force w, centre
+# of gravity offset c), see loupe/physics/joint_solve.py.
+#   window, stride       samples at 100 Hz
+#   mu_grid              candidate sparsity weights; the smallest one whose healthy delta p99 stays below
+#                        delta_healthy_p99_max is selected on the calibration flights
+#   s_bounds, w_max, c_max  nuisance boxes. Wider boxes let a dead motor's thrust loss be absorbed by s and w_z.
+joint_solve:
+  window: 100
+  stride: 50
+  mu_grid: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0, 3000.0, 10000.0]
+  outer_iters: 30
+  s_bounds: [0.8, 1.25]
+  w_max: 3.0
+  c_max: 0.05
+  delta_healthy_p99_max: 0.05

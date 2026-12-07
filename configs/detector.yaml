@@ -1,0 +1,9 @@
+# Channels, conformal p-values, CUSUM and verdict of the window detector (loupe/detect/pipeline.py).
+cal_stride_s: 1.0        # window stride on calibration flights
+eval_stride_s: 0.5       # window stride at test time
+channels: [res, anom]    # residual channel and rotor channel
+cusum:
+  drift: 1.5             # the combined score z = -log p has mean 1 under H0
+  target_far_per_hour: 1.0
+  holdoff_s: 5.0
+verdict: {p_anom: 0.01, p_res: 0.01, p_nuis: 0.01, ekf_ratio: 1.0}
